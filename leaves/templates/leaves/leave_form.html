@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Leave Form</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f8f9fa; }
+    .container { max-width: 700px; margin:40px auto; background:#fff; padding:20px; border-radius:10px; box-shadow:0 2px 10px #0001; }
+    textarea { width:100%; min-height:140px; padding:10px; }
+    button { padding:10px 14px; background:#007bff; color:#fff; border:0; border-radius:6px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>{% if object %}Edit Leave Request{% else %}New Leave Request{% endif %}</h2>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Save</button>
+      <a href="{% url 'leave-list' %}">Cancel</a>
+    </form>
+  </div>
+</body>
+</html>
